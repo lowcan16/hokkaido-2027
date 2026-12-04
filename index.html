@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>北海道之旅 · 2027</title>
+<meta name="description" content="2027 北海道櫻花季行程：每日行程、航班、待辦與行李清單" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FBF6F3;
+    --surface: #FFFFFF;
+    --ink: #2E2730;
+    --ink-soft: #6E626A;
+    --ink-faint: #9A8E95;
+    --sakura: #E27A95;
+    --sakura-soft: #F6C9D4;
+    --sakura-bg: #FDEEF1;
+    --leaf: #5B9E6E;
+    --sky: #5B8BB0;
+    --amber: #C98A2E;
+    --amber-bg: #FBF0DC;
+    --border: #F0E2E5;
+    --shadow: 0 6px 24px rgba(120, 70, 85, 0.08);
+    --radius: 18px;
+    --nav-h: 56px;
+    --maxw: 760px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: "Huninn", "Noto Sans TC", system-ui, sans-serif;
+    color: var(--ink); background: var(--bg);
+    line-height: 1.65; font-size: 16px; padding-top: var(--nav-h);
+  }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 16px 72px; }
+  a { color: var(--sky); }
+
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 50;
+    display: flex; align-items: center; gap: 6px; padding: 0 12px;
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+  }
+  .nav .brand { font-family: "Huninn", "Noto Sans TC", sans-serif; font-weight: 700; font-size: 17px; color: var(--sakura); margin-right: auto; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .nav .brand svg { width: 20px; height: 20px; }
+  .nav .tabs { display: flex; gap: 2px; }
+  .nav button {
+    font-family: inherit; font-size: 14px; color: var(--ink-soft); background: none; border: none;
+    padding: 8px 11px; min-height: 40px; border-radius: 10px; cursor: pointer; white-space: nowrap;
+  }
+  .nav button.active { color: var(--sakura); background: var(--sakura-bg); font-weight: 700; }
+  @media (max-width: 420px) {
+    .nav .brand span { display: none; }
+    .nav button { padding: 8px 9px; font-size: 13px; }
+  }
+
+  .view { display: none; animation: fade .25s ease; }
+  .view.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .view { animation: none; } html { scroll-behavior: auto; } }
+
+  h2.sec { font-family: "Huninn", "Noto Sans TC", sans-serif; font-size: 22px; margin: 26px 2px 14px; }
+
+  .hero { text-align: center; padding-top: 26px; }
+  .hero-art { max-width: 380px; margin: 0 auto 6px; }
+  .hero-art svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 8px 20px rgba(120,70,85,.12)); }
+  .hero h1 { font-family: "Huninn", "Noto Sans TC", sans-serif; font-weight: 700; font-size: clamp(30px, 8vw, 42px); margin: 10px 0 4px; letter-spacing: 3px; }
+  .hero .sub { color: var(--ink-soft); font-size: 15px; margin: 0; letter-spacing: 1px; }
+  .hero .stats { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 8px 16px; box-shadow: var(--shadow); }
+  .stat b { font-family: "Huninn", "Noto Sans TC", sans-serif; font-size: 20px; color: var(--sakura); display: block; line-height: 1.1; }
+  .stat span { font-size: 11px; color: var(--ink-faint); letter-spacing: 1px; }
+
+  .countdown { margin: 22px auto 6px; max-width: 320px; text-align: center; background: linear-gradient(135deg,#FDEEF1,#EAF1F7); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .countdown .big { font-family: "Huninn", "Noto Sans TC", sans-serif; font-size: 34px; font-weight: 700; color: var(--sakura); line-height: 1.05; }
+  .countdown .lbl { font-size: 13px; color: var(--ink-soft); letter-spacing: 1px; }
+
+  .flight-card { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; margin-bottom: 12px; }
+  .flight-card .fc-no { flex: none; text-align: center; }
+  .flight-card .fc-no .no { font-family: "Huninn", "Noto Sans TC", sans-serif; font-weight: 700; font-size: 17px; color: var(--sky); }
+  .flight-card .fc-no .dir { font-size: 11px; color: var(--ink-faint); }
+  .flight-card .fc-route { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .fc-pt { text-align: center; }
+  .fc-pt .code { font-weight: 700; font-size: 16px; }
+  .fc-pt .time { font-size: 13px; color: var(--ink-soft); }
+  .fc-pt .city { font-size: 10px; color: var(--ink-faint); }
+  .fc-mid { color: var(--sky); display: flex; flex-direction: column; align-items: center; }
+  .fc-mid svg { width: 20px; height: 20px; }
+  .fc-mid .date { font-size: 10px; color: var(--ink-faint); margin-top: 2px; }
+
+  .datebar { position: sticky; top: var(--nav-h); z-index: 20; background: var(--bg); margin: 0 -16px 16px; padding: 10px 16px; border-bottom: 1px solid var(--border); overflow-x: auto; -webkit-overflow-scrolling: touch; display: flex; gap: 8px; scrollbar-width: none; }
+  .datebar::-webkit-scrollbar { display: none; }
+  .datepill { flex: none; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 7px 12px; text-align: center; cursor: pointer; min-width: 58px; min-height: 48px; }
+  .datepill .dn { font-size: 10px; color: var(--ink-faint); letter-spacing: .5px; }
+  .datepill .dd { font-family: "Huninn", "Noto Sans TC", sans-serif; font-weight: 700; font-size: 16px; line-height: 1.1; }
+  .datepill .dw { font-size: 10px; color: var(--ink-faint); }
+  .datepill.active { background: var(--sakura); border-color: var(--sakura); }
+  .datepill.active .dd { color: #fff; }
+  .datepill.active .dn, .datepill.active .dw { color: #FBE3EA; }
+
+  .dayhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .dayhead .dh-l .d1 { font-family: "Huninn", "Noto Sans TC", sans-serif; font-size: 20px; font-weight: 700; }
+  .dayhead .dh-l .d2 { font-size: 12px; color: var(--ink-soft); }
+  .wx { text-align: right; min-width: 92px; }
+  .wx .emo { font-size: 24px; line-height: 1; }
+  .wx .temp { font-size: 14px; font-weight: 700; }
+  .wx .temp .lo { color: var(--sky); font-weight: 500; }
+  .wx .desc { font-size: 11px; color: var(--ink-soft); }
+  .wx .tag { font-size: 10px; color: var(--ink-faint); border: 1px solid var(--border); border-radius: 999px; padding: 0 6px; }
+  .wx .tag.live { color: var(--leaf); border-color: #D6E6D8; }
+
+  .tl { list-style: none; margin: 0; padding: 0; position: relative; }
+  .tl::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--sakura-soft), var(--border)); }
+  .ev { position: relative; padding: 0 0 14px 28px; }
+  .ev .node { position: absolute; left: 1px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 3px solid var(--sakura-soft); z-index: 1; }
+  .ev.t-flight .node { border-color: var(--sky); }
+  .ev.t-hotel .node { border-color: var(--sakura); background: var(--sakura); }
+  .ev.t-food .node { border-color: var(--amber); }
+  .ev-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 11px 13px; }
+  .ev.t-hotel .ev-card { background: var(--sakura-bg); border-color: #F3D7DE; }
+  .ev-head { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; flex-wrap: wrap; }
+  .ttag { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+  .ev-time { font-size: 12px; color: var(--ink-soft); font-weight: 500; }
+  .ev-title { font-size: 15.5px; font-weight: 500; }
+  .ev-jp { font-size: 12px; color: var(--ink-faint); margin-top: 1px; }
+  .ev-note { font-size: 12px; color: var(--amber); margin-top: 3px; }
+  .ev.t-note .ev-card { background: #FBF7EE; border-color: #F0E6D2; }
+  .ev.t-note .ev-title { font-size: 14px; color: var(--ink-soft); }
+  a.place { color: var(--ink); text-decoration: none; border-bottom: 1px dashed rgba(91,139,176,.5); }
+  a.place:hover, a.place:focus-visible { border-bottom-style: solid; }
+  a.place .pin { width: .82em; height: .82em; vertical-align: -1px; margin-right: 2px; color: var(--sky); }
+  .chip { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; margin-left: 4px; vertical-align: middle; }
+  .chip.pending { color: var(--amber); background: var(--amber-bg); }
+  .chip.done { color: var(--leaf); background: #E9F3EB; }
+
+  .cl-intro { color: var(--ink-soft); font-size: 13px; margin: 0 2px 14px; }
+  .memberbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 2px 14px; }
+  .mpill { font: inherit; font-size: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-soft); border-radius: 999px; padding: 7px 15px; min-height: 42px; cursor: pointer; }
+  .mpill.active { background: var(--sakura); border-color: var(--sakura); color: #fff; font-weight: 700; }
+  .mpill.add { color: var(--sakura); border-style: dashed; }
+  .mini-act { font: inherit; font-size: 12px; background: none; border: none; color: var(--ink-faint); cursor: pointer; margin-left: 8px; text-decoration: underline; padding: 0; }
+  .mini-act:hover { color: var(--sakura); }
+  .cl { list-style: none; margin: 0 0 16px; padding: 0; }
+  .cl li { display: flex; align-items: flex-start; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 12px; margin-bottom: 8px; box-shadow: var(--shadow); }
+  .cl li label { flex: 1 1 auto; display: flex; align-items: flex-start; gap: 10px; cursor: pointer; min-height: 24px; }
+  .cl input[type=checkbox] { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--sakura); cursor: pointer; }
+  .cl .txt { font-size: 15px; padding-top: 1px; }
+  .cl li.done .txt { color: var(--ink-faint); text-decoration: line-through; }
+  .cl .del { flex: none; background: none; border: none; color: var(--ink-faint); font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 8px; min-height: 28px; }
+  .cl .del:hover { color: var(--sakura); background: var(--sakura-bg); }
+  .cl-add { display: flex; gap: 8px; margin-bottom: 10px; }
+  .cl-add input { flex: 1 1 auto; font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  .cl-add button { font: inherit; font-weight: 600; color: #fff; background: var(--sakura); border: none; border-radius: 12px; padding: 0 16px; cursor: pointer; min-height: 44px; }
+  .cl-progress { font-size: 13px; color: var(--ink-soft); margin: 0 2px 10px; }
+  .cl-progress b { color: var(--sakura); }
+
+  footer { text-align: center; color: var(--ink-faint); font-size: 12px; margin-top: 30px; line-height: 1.8; }
+  #cloud-status { display: inline-block; margin-top: 4px; font-size: 12px; }
+  #cloud-status.cloud-on { color: var(--leaf); }
+  #cloud-status.cloud-off { color: var(--ink-faint); }
+  :focus-visible { outline: 2px solid var(--sakura); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="brand">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.8 1.6.8 3.2 0 4.8C13.4 5.6 15 5.2 16.6 5.6c-.6 1.7-1.7 2.9-3.2 3.6 1.7.1 3.2.8 4.4 2-1.5 1-3.1 1.2-4.8.8 1 1.4 1.4 3 1.2 4.8-1.6-.8-2.8-2-3.4-3.6-.6 1.6-1.8 2.8-3.4 3.6-.2-1.8.2-3.4 1.2-4.8-1.7.4-3.3.2-4.8-.8 1.2-1.2 2.7-1.9 4.4-2-1.5-.7-2.6-1.9-3.2-3.6C7.4 5.2 9 5.6 10.4 6.8 9.6 5.2 9.6 3.6 10.4 2c.5.9 1 1.3 1.6 1.3S11.5 2.9 12 2z"/></svg>
+    <span>北海道之旅</span>
+  </span>
+  <div class="tabs">
+    <button data-view="home" class="active">首頁</button>
+    <button data-view="itinerary">行程</button>
+    <button data-view="todo">待辦</button>
+    <button data-view="packing">行李</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hero-art">
+        <svg viewBox="0 0 400 240" role="img" aria-label="北海道春季插圖">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FDE7EC"/><stop offset="1" stop-color="#EAF1F7"/>
+            </linearGradient>
+            <clipPath id="panel"><rect x="0" y="0" width="400" height="240" rx="22"/></clipPath>
+            <symbol id="pet" viewBox="0 0 24 24">
+              <g fill="currentColor">
+                <ellipse cx="12" cy="6.2" rx="3.1" ry="5"/>
+                <ellipse cx="12" cy="6.2" rx="3.1" ry="5" transform="rotate(72 12 12)"/>
+                <ellipse cx="12" cy="6.2" rx="3.1" ry="5" transform="rotate(144 12 12)"/>
+                <ellipse cx="12" cy="6.2" rx="3.1" ry="5" transform="rotate(216 12 12)"/>
+                <ellipse cx="12" cy="6.2" rx="3.1" ry="5" transform="rotate(288 12 12)"/>
+                <circle cx="12" cy="12" r="1.9" fill="#E8667F"/>
+              </g>
+            </symbol>
+          </defs>
+          <g clip-path="url(#panel)">
+            <rect x="0" y="0" width="400" height="240" fill="url(#sky)"/>
+            <circle cx="298" cy="74" r="36" fill="#FBD9E1"/>
+            <polygon points="-10,205 110,96 230,205" fill="#C7D6E3"/>
+            <polygon points="150,210 268,70 410,210" fill="#E7A9BB"/>
+            <polygon points="268,70 246,104 292,104" fill="#FBEFF2"/>
+            <rect x="0" y="198" width="400" height="48" fill="#D7E7F0"/>
+            <ellipse cx="120" cy="222" rx="70" ry="7" fill="#C9DEEA"/>
+            <path d="M18,52 Q120,24 210,60 T384,44" stroke="#C49A7C" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <use href="#pet" x="26" y="34" width="30" height="30" color="#F6C9D4"/>
+            <use href="#pet" x="96" y="24" width="26" height="26" color="#F3BBCB"/>
+            <use href="#pet" x="150" y="40" width="24" height="24" color="#F6C9D4"/>
+            <use href="#pet" x="212" y="40" width="30" height="30" color="#F3BBCB"/>
+            <use href="#pet" x="300" y="30" width="26" height="26" color="#F6C9D4"/>
+            <use href="#pet" x="356" y="30" width="22" height="22" color="#F3BBCB"/>
+          </g>
+        </svg>
+      </div>
+      <h1>北海道之旅</h1>
+      <p class="sub" id="trip-sub"></p>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>天 9 夜</span></div>
+        <div class="stat"><b>5</b><span>個住宿地</span></div>
+        <div class="stat"><b>🌸</b><span>櫻花季</span></div>
+      </div>
+      <div class="countdown">
+        <div class="big" id="cd-big">—</div>
+        <div class="lbl" id="cd-lbl"></div>
+      </div>
+    </div>
+
+    <h2 class="sec">航班</h2>
+    <div id="flight-cards"></div>
+  </section>
+
+  <!-- ITINERARY -->
+  <section id="view-itinerary" class="view">
+    <div class="datebar" id="datebar"></div>
+    <div class="dayhead">
+      <div class="dh-l"><div class="d1" id="dh-d1"></div><div class="d2" id="dh-d2"></div></div>
+      <div class="wx" id="dh-wx"><div class="desc">—</div></div>
+    </div>
+    <ul class="tl" id="timeline"></ul>
+  </section>
+
+  <!-- TODO (共用) -->
+  <section id="view-todo" class="view">
+    <h2 class="sec">待辦清單</h2>
+    <p class="cl-intro">共用清單：預訂、證件與行前準備，所有人即時同步。</p>
+    <div class="cl-progress" id="todo-progress"></div>
+    <div class="cl-add">
+      <input id="todo-input" type="text" placeholder="新增待辦…" aria-label="新增待辦" />
+      <button id="todo-add">加入</button>
+    </div>
+    <ul class="cl" id="todo-list"></ul>
+  </section>
+
+  <!-- PACKING (每人一份) -->
+  <section id="view-packing" class="view">
+    <h2 class="sec">行李清單</h2>
+    <p class="cl-intro">每個人各一份，互不影響。點上方名字切換；北海道 5 月早晚偏涼，記得保暖。</p>
+    <div class="memberbar" id="member-bar"></div>
+    <div class="cl-progress" id="packing-progress"></div>
+    <div class="cl-add">
+      <input id="packing-input" type="text" placeholder="新增物品…" aria-label="新增物品" />
+      <button id="packing-add">加入</button>
+    </div>
+    <ul class="cl" id="packing-list"></ul>
+  </section>
+
+  <footer>
+    點地名可開啟 Google Maps · 天氣由 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> 即時提供<br />
+    <span id="cloud-status" class="cloud-off">● 本機儲存（未設定雲端）</span>
+  </footer>
+</div>
+
+<script>
+/* ============ 行程資料（可直接編輯） ============ */
+const TRIP = {
+  sub: "2027.04.30 – 05.09 · 櫻花季",
+  flights: [
+    { no: "BR116", dir: "去程", date: "04/30", from: "TPE", fromCity: "桃園", to: "CTS", toCity: "新千歲", dep: "10:10", arr: "15:00" },
+    { no: "BR115", dir: "回程", date: "05/09", from: "CTS", fromCity: "新千歲", to: "TPE", toCity: "桃園", dep: "16:15", arr: "19:15" },
+  ],
+  days: [
+    { date: "2027-04-30", dow: "五", wxCity: "札幌", items: [
+      { time: "10:10–15:00", type: "flight", trans: "plane", zh: "BR116 桃園 → 新千歲" },
+      { type: "move", trans: "train", zh: "新千歲機場 → 札幌", jp: "JR快速エアポート 約37分" },
+      { time: "18:00", type: "food", trans: "walk", zh: "晚餐：成吉思汗烤羊", jp: "ジンギスカン", map: "ジンギスカン すすきの 札幌", status: "pending" },
+      { type: "hotel", zh: "札幌線流酒店 SAPPORO STREAM HOTEL", jp: "札幌ストリームホテル", map: "SAPPORO STREAM HOTEL ススキノ" },
+    ]},
+    { date: "2027-05-01", dow: "六", wxCity: "札幌", items: [
+      { type: "place", trans: "train", zh: "北海道神宮", jp: "北海道神宮（ほっかいどうじんぐう）", map: "北海道神宮" },
+      { type: "place", trans: "walk", zh: "圓山公園賞櫻", jp: "円山公園（まるやまこうえん）", map: "円山公園 札幌" },
+      { type: "place", trans: "train", zh: "北海道戀人公園", jp: "白い恋人パーク", map: "白い恋人パーク 札幌" },
+      { type: "hotel", zh: "札幌線流酒店 SAPPORO STREAM HOTEL", jp: "札幌ストリームホテル", map: "SAPPORO STREAM HOTEL ススキノ" },
+    ]},
+    { date: "2027-05-02", dow: "日", wxCity: "札幌", items: [
+      { type: "place", trans: "train", zh: "美瑛一日遊", jp: "美瑛（びえい）", map: "美瑛 北海道", status: "pending", note: "需預訂一日遊" },
+      { type: "place", trans: "bus", zh: "白金青池", jp: "白金 青い池（しろがねあおいいけ）", map: "白金 青い池 美瑛" },
+      { type: "place", trans: "bus", zh: "白鬚瀑布", jp: "白ひげの滝（しらひげのたき）", map: "白ひげの滝 美瑛" },
+      { type: "hotel", zh: "札幌線流酒店 SAPPORO STREAM HOTEL", jp: "札幌ストリームホテル", map: "SAPPORO STREAM HOTEL ススキノ" },
+    ]},
+    { date: "2027-05-03", dow: "一", wxCity: "札幌", items: [
+      { type: "place", trans: "train", zh: "諏訪神社", jp: "札幌諏訪神社（さっぽろすわじんじゃ）", map: "札幌諏訪神社" },
+      { type: "shop", trans: "walk", zh: "逛街" },
+      { type: "food", trans: "walk", zh: "吃螃蟹（找餐廳）", jp: "かに料理", map: "かに料理 すすきの", status: "done", note: "已交給 Niki 處理" },
+      { type: "hotel", zh: "札幌線流酒店 SAPPORO STREAM HOTEL", jp: "札幌ストリームホテル", map: "SAPPORO STREAM HOTEL ススキノ" },
+    ]},
+    { date: "2027-05-04", dow: "二", wxCity: "小樽", items: [
+      { type: "move", trans: "car", zh: "租車", jp: "レンタカー", status: "pending", note: "記得帶國際駕照 + 台灣駕照正本" },
+      { type: "shop", trans: "car", zh: "Costco 石狩倉庫店", jp: "コストコ 石狩倉庫店", map: "コストコ 石狩倉庫店" },
+      { type: "place", trans: "car", zh: "小樽運河", jp: "小樽運河（おたるうんが）", map: "小樽運河" },
+      { type: "note", zh: "記得買隔天早餐" },
+      { type: "hotel", zh: "STAY'S OTARU", jp: "ステイズ小樽", map: "Stay's OTARU 小樽" },
+    ]},
+    { date: "2027-05-05", dow: "三", wxCity: "小樽", items: [
+      { type: "place", trans: "car", zh: "神威岬", jp: "神威岬（かむいみさき）", map: "神威岬 積丹" },
+      { type: "place", trans: "car", zh: "島武意海岸", jp: "島武意海岸（しまむいかいがん）", map: "島武意海岸 積丹" },
+      { type: "hotel", zh: "STAY'S OTARU", jp: "ステイズ小樽", map: "Stay's OTARU 小樽" },
+    ]},
+    { date: "2027-05-06", dow: "四", wxCity: "登別", items: [
+      { type: "place", trans: "car", zh: "支笏湖", jp: "支笏湖（しこつこ）", map: "支笏湖" },
+      { time: "16:00 / 16:30", type: "food", trans: "car", zh: "白老牛燒肉", jp: "白老牛（しらおいぎゅう）焼肉", map: "白老牛 焼肉 白老", status: "pending" },
+      { type: "hotel", zh: "第一滝本館", jp: "第一滝本館（だいいちたきもとかん）", map: "第一滝本館 登別" },
+    ]},
+    { date: "2027-05-07", dow: "五", wxCity: "登別", items: [
+      { type: "place", trans: "car", zh: "登別地獄谷", jp: "登別地獄谷（のぼりべつじごくだに）", map: "登別地獄谷" },
+      { type: "place", trans: "walk", zh: "大湯沼", jp: "大湯沼（おおゆぬま）", map: "大湯沼 登別" },
+      { type: "place", trans: "walk", zh: "登別溫泉街", jp: "登別温泉（のぼりべつおんせん）", map: "登別温泉" },
+      { type: "hotel", zh: "湖之栖", jp: "The Lake Suite 湖の栖", map: "The Lake Suite 湖の栖 洞爺湖" },
+    ]},
+    { date: "2027-05-08", dow: "六", wxCity: "洞爺湖", items: [
+      { type: "place", trans: "car", zh: "洞爺湖周邊", jp: "洞爺湖（とうやこ）", map: "洞爺湖" },
+      { type: "place", trans: "ropeway", zh: "有珠山", jp: "有珠山ロープウェイ（うすざん）", map: "有珠山ロープウェイ" },
+      { type: "hotel", zh: "BOUROU LAKE TOYA", jp: "望楼 NOGUCHI 洞爺湖", map: "BOUROU LAKE TOYA 洞爺湖温泉" },
+    ]},
+    { date: "2027-05-09", dow: "日", wxCity: "新千歲機場", items: [
+      { type: "move", trans: "car", zh: "洞爺湖 → 新千歲機場（還車）", jp: "約90分" },
+      { time: "16:15–19:15", type: "flight", trans: "plane", zh: "BR115 新千歲 → 桃園" },
+    ]},
+  ],
+};
+
+const TODO_SEED = [
+  "訂晚餐：成吉思汗烤羊（4/30 18:00）",
+  "預訂美瑛一日遊（白金青池、白鬚瀑布）",
+  "訂白老牛燒肉（5/6 16:00 或 16:30）",
+  "租車預訂",
+  "確認各飯店訂房",
+  "辦理 / 確認國際駕照（租車必備）",
+  "機票開票確認（BR116 / BR115）",
+  "購買旅遊網卡 / eSIM",
+  "兌換日幣現金",
+  "投保旅遊平安險",
+  "下載離線地圖、存好 Google Maps 地點",
+];
+const PACKING_SEED = [
+  "護照（效期 6 個月以上）",
+  "國際駕照 + 台灣駕照正本",
+  "機票 / 訂房憑證",
+  "日幣現金 + 信用卡",
+  "手機 + 充電線",
+  "行動電源",
+  "相機 / 記憶卡",
+  "保暖外套（5 月早晚低溫）",
+  "洋蔥式穿搭衣物",
+  "輕便雨具 / 折傘",
+  "常備藥品",
+  "保養品 / 防曬 / 護唇膏",
+  "盥洗用品",
+  "口罩 / 面紙",
+  "環保購物袋（Costco）",
+  "行李秤（回程戰利品）",
+];
+
+/* ============ 共用 ============ */
+const TRANS = {
+  plane:   ["✈", "飛機", "#5B8BB0", "#EAF1F7"],
+  train:   ["🚆", "電車", "#4E8E63", "#E9F4EC"],
+  car:     ["🚗", "自駕", "#C98A2E", "#FBF0DC"],
+  walk:    ["🚶", "步行", "#8A7AB0", "#EFEAF6"],
+  bus:     ["🚌", "巴士", "#3E9E9A", "#E4F4F3"],
+  ropeway: ["🚠", "纜車", "#E27A95", "#FDEEF1"],
+};
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function gmap(q){ return ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q)).replace(/&/g,"&amp;"); }
+const PIN = '<svg class="pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const PLANE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>';
+
+function wmo(code){
+  const m = {0:["☀️","晴"],1:["🌤️","晴時多雲"],2:["⛅","多雲"],3:["☁️","陰"],45:["🌫️","霧"],48:["🌫️","霧淞"],
+    51:["🌦️","毛毛雨"],53:["🌦️","毛毛雨"],55:["🌦️","毛毛雨"],56:["🌧️","凍雨"],57:["🌧️","凍雨"],
+    61:["🌧️","小雨"],63:["🌧️","雨"],65:["🌧️","大雨"],66:["🌧️","凍雨"],67:["🌧️","凍雨"],
+    71:["🌨️","小雪"],73:["🌨️","雪"],75:["❄️","大雪"],77:["🌨️","霰"],80:["🌦️","陣雨"],81:["🌦️","陣雨"],82:["⛈️","強陣雨"],
+    85:["🌨️","陣雪"],86:["🌨️","強陣雪"],95:["⛈️","雷雨"],96:["⛈️","雷雨冰雹"],99:["⛈️","雷雨冰雹"]};
+  return m[code] || ["🌡️","—"];
+}
+const CITY_GEO = {
+  "札幌": {lat:43.0621, lon:141.3544}, "小樽": {lat:43.1907, lon:140.9947},
+  "登別": {lat:42.4934, lon:141.1540}, "洞爺湖": {lat:42.5874, lon:140.7836},
+  "新千歲機場": {lat:42.7752, lon:141.6923},
+};
+
+/* ============ 首頁 ============ */
+function renderHome(){
+  document.getElementById("trip-sub").textContent = TRIP.sub;
+  document.getElementById("flight-cards").innerHTML = TRIP.flights.map(f => `
+    <div class="flight-card">
+      <div class="fc-no"><div class="no">${esc(f.no)}</div><div class="dir">${esc(f.dir)}</div></div>
+      <div class="fc-route">
+        <div class="fc-pt"><div class="code">${esc(f.from)}</div><div class="time">${esc(f.dep)}</div><div class="city">${esc(f.fromCity)}</div></div>
+        <div class="fc-mid">${PLANE}<div class="date">${esc(f.date)}</div></div>
+        <div class="fc-pt"><div class="code">${esc(f.to)}</div><div class="time">${esc(f.arr)}</div><div class="city">${esc(f.toCity)}</div></div>
+      </div>
+    </div>`).join("");
+  renderCountdown();
+}
+function renderCountdown(){
+  const now = new Date();
+  const dep = new Date(TRIP.days[0].date + "T00:00:00+09:00");
+  const end = new Date(TRIP.days[TRIP.days.length-1].date + "T23:59:59+09:00");
+  const dayMs = 86400000; let big="", lbl="";
+  if (now < dep) { big = Math.ceil((dep-now)/dayMs); lbl = "天後出發 ✈"; }
+  else if (now <= end) { big = "Day " + (Math.floor((now-dep)/dayMs)+1); lbl = "旅程進行中 🌸"; }
+  else { big = "✓"; lbl = "旅程已結束，期待下次"; }
+  document.getElementById("cd-big").textContent = big;
+  document.getElementById("cd-lbl").textContent = lbl;
+}
+
+/* ============ 行程 ============ */
+let curDay = 0;
+const wxCache = {};
+function buildDatebar(){
+  const bar = document.getElementById("datebar");
+  bar.innerHTML = TRIP.days.map((d,i) => {
+    const [y,mo,dd] = d.date.split("-");
+    return `<button class="datepill${i===curDay?" active":""}" data-day="${i}">
+      <div class="dn">Day ${i+1}</div><div class="dd">${+mo}/${+dd}</div><div class="dw">週${d.dow}</div></button>`;
+  }).join("");
+  bar.querySelectorAll(".datepill").forEach(p => p.addEventListener("click", () => selectDay(+p.dataset.day)));
+}
+function selectDay(i){
+  curDay = i;
+  document.querySelectorAll(".datepill").forEach((p,idx)=>p.classList.toggle("active", idx===i));
+  renderDay();
+  const act = document.querySelector(".datepill.active");
+  if (act) act.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"});
+}
+function renderDay(){
+  const d = TRIP.days[curDay];
+  const [y,mo,dd] = d.date.split("-");
+  document.getElementById("dh-d1").textContent = `${+mo} 月 ${+dd} 日　週${d.dow}`;
+  document.getElementById("dh-d2").textContent = `Day ${curDay+1} · ${d.wxCity}`;
+  renderWx(d);
+  document.getElementById("timeline").innerHTML = d.items.map(it => {
+    const t = TRANS[it.trans];
+    const tag = t ? `<span class="ttag" style="color:${t[2]};background:${t[3]}">${t[0]} ${t[1]}</span>` : "";
+    const time = it.time ? `<span class="ev-time">${esc(it.time)}</span>` : "";
+    const title = it.map
+      ? `<a class="place" href="${gmap(it.map)}" target="_blank" rel="noopener">${PIN}${esc(it.zh)}</a>`
+      : esc(it.zh);
+    let chip = "";
+    if (it.status === "pending") chip = `<span class="chip pending">待處理</span>`;
+    else if (it.status === "done") chip = `<span class="chip done">已安排</span>`;
+    const jp = it.jp ? `<div class="ev-jp">${esc(it.jp)}</div>` : "";
+    const note = it.note ? `<div class="ev-note">※ ${esc(it.note)}</div>` : "";
+    return `<li class="ev t-${it.type}"><span class="node"></span>
+      <div class="ev-card"><div class="ev-head">${tag}${time}</div>
+        <div class="ev-title">${title}${chip}</div>${jp}${note}</div></li>`;
+  }).join("");
+}
+function renderWx(d){
+  const box = document.getElementById("dh-wx");
+  const wx = wxCache[d.wxCity];
+  if (!wx) { box.innerHTML = `<div class="desc">天氣載入中…</div>`; return; }
+  const idx = wx.daily && wx.daily.time ? wx.daily.time.indexOf(d.date) : -1;
+  if (idx >= 0) {
+    const [emo,desc] = wmo(wx.daily.weather_code[idx]);
+    const hi = Math.round(wx.daily.temperature_2m_max[idx]);
+    const lo = Math.round(wx.daily.temperature_2m_min[idx]);
+    box.innerHTML = `<div class="emo">${emo}</div><div class="temp">${hi}°<span class="lo"> / ${lo}°</span></div><div class="desc">${desc}</div><span class="tag">當日預報</span>`;
+  } else if (wx.current) {
+    const [emo,desc] = wmo(wx.current.weather_code);
+    box.innerHTML = `<div class="emo">${emo}</div><div class="temp">${Math.round(wx.current.temperature_2m)}°</div><div class="desc">${desc}</div><span class="tag live">${d.wxCity} 即時</span>`;
+  } else { box.innerHTML = `<div class="desc">—</div>`; }
+}
+let wxLoaded = false;
+async function loadWeather(){
+  if (wxLoaded) return; wxLoaded = true;
+  const cities = [...new Set(TRIP.days.map(d=>d.wxCity))];
+  await Promise.all(cities.map(async c => {
+    const g = CITY_GEO[c]; if (!g) return;
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${g.lat}&longitude=${g.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min&current=temperature_2m,weather_code&timezone=Asia%2FTokyo&forecast_days=16`;
+      const r = await fetch(url); if (r.ok) wxCache[c] = await r.json();
+    } catch(e) {}
+  }));
+  renderWx(TRIP.days[curDay]);
+}
+
+/* ============ 雲端橋接 ============ */
+const cloudSubs = {};      // key -> fn(data)
+const localGetters = {};   // key -> fn() 取得目前資料（供初始化上雲）
+window.__applyRemote = (key, data) => {   // data 預期是陣列
+  const arr = Array.isArray(data) ? data : (data && typeof data === "object" ? Object.values(data) : null);
+  if (arr && cloudSubs[key]) cloudSubs[key](arr);
+};
+window.__applyRaw = (key, data) => { if (cloudSubs[key]) cloudSubs[key](data); };  // data 保持原樣（物件）
+window.__seedCloud = (key) => {
+  if (window.__cloudWrite && localGetters[key]) window.__cloudWrite(key, localGetters[key]());
+};
+
+/* ============ 待辦（共用一份） ============ */
+function makeChecklist(key, seed, listId, inputId, addId, progId, cloudKey){
+  let list;
+  try { list = JSON.parse(localStorage.getItem(key)); } catch(e) {}
+  if (!Array.isArray(list)) { list = seed.map((t,i)=>({ id:"s"+i, text:t, done:false })); localStorage.setItem(key, JSON.stringify(list)); }
+  const save = (pushCloud=true) => {
+    localStorage.setItem(key, JSON.stringify(list));
+    if (pushCloud && window.__cloudWrite) { try { window.__cloudWrite(cloudKey, list); } catch(e){} }
+  };
+  const elList = document.getElementById(listId), elProg = document.getElementById(progId);
+  function render(){
+    const done = list.filter(x=>x.done).length;
+    elProg.innerHTML = `完成 <b>${done}</b> / ${list.length}`;
+    elList.innerHTML = list.map(it => `
+      <li class="${it.done?"done":""}" data-id="${esc(it.id)}">
+        <label><input type="checkbox" ${it.done?"checked":""}><span class="txt">${esc(it.text)}</span></label>
+        <button class="del" aria-label="刪除" title="刪除">×</button></li>`).join("");
+    elList.querySelectorAll("li").forEach(li => {
+      const id = li.dataset.id;
+      li.querySelector("input").addEventListener("change", e => { const it=list.find(x=>x.id===id); if(it){it.done=e.target.checked; save(); render();} });
+      li.querySelector(".del").addEventListener("click", () => { list = list.filter(x=>x.id!==id); save(); render(); });
+    });
+  }
+  function add(){
+    const inp = document.getElementById(inputId); const v = inp.value.trim(); if (!v) return;
+    list.push({ id:"u"+Date.now()+Math.floor(Math.random()*1000), text:v, done:false });
+    save(); inp.value=""; render(); inp.focus();
+  }
+  document.getElementById(addId).addEventListener("click", add);
+  document.getElementById(inputId).addEventListener("keydown", e => { if (e.key==="Enter") add(); });
+  if (cloudKey) {
+    localGetters[cloudKey] = () => list;
+    cloudSubs[cloudKey] = (remoteArr) => {
+      list = remoteArr.filter(x=>x&&typeof x.text==="string").map(x=>({ id:x.id||("r"+Math.random().toString(36).slice(2)), text:x.text, done:!!x.done }));
+      save(false); render();
+    };
+  }
+  render();
+}
+
+/* ============ 行李（每人一份） ============ */
+const seedItems = seed => seed.map((t,i)=>({ id:"s"+i, text:t, done:false }));
+let pkMembers, pkAll, pkActive;
+function pkLoad(){
+  try { pkMembers = JSON.parse(localStorage.getItem("hkd_members_v1")); } catch(e){}
+  if (!Array.isArray(pkMembers) || !pkMembers.length) pkMembers = [{id:"me",name:"我"},{id:"niki",name:"Niki"}];
+  try { pkAll = JSON.parse(localStorage.getItem("hkd_packing_all_v1")); } catch(e){}
+  if (!pkAll || typeof pkAll !== "object") pkAll = {};
+  pkMembers.forEach(m => { if (!Array.isArray(pkAll[m.id])) pkAll[m.id] = seedItems(PACKING_SEED); });
+  pkActive = localStorage.getItem("hkd_active_member");
+  if (!pkMembers.some(m=>m.id===pkActive)) pkActive = pkMembers[0].id;
+}
+function pkSaveMembers(push=true){
+  localStorage.setItem("hkd_members_v1", JSON.stringify(pkMembers));
+  if (push && window.__cloudWrite) { try{ window.__cloudWrite("members", pkMembers); }catch(e){} }
+}
+function pkSaveList(id, push=true){
+  localStorage.setItem("hkd_packing_all_v1", JSON.stringify(pkAll));
+  if (push && window.__cloudWrite) { try{ window.__cloudWrite("packing/"+id, pkAll[id]||[]); }catch(e){} }
+}
+function pkSetActive(id){ pkActive = id; localStorage.setItem("hkd_active_member", id); renderMembers(); renderPacking(); }
+function renderMembers(){
+  const bar = document.getElementById("member-bar");
+  bar.innerHTML = pkMembers.map(m =>
+    `<button class="mpill${m.id===pkActive?" active":""}" data-id="${esc(m.id)}">${esc(m.name)}</button>`).join("")
+    + `<button class="mpill add" id="mp-add">＋ 同行者</button>`;
+  bar.querySelectorAll(".mpill[data-id]").forEach(b => b.addEventListener("click", ()=>pkSetActive(b.dataset.id)));
+  document.getElementById("mp-add").addEventListener("click", ()=>{
+    const name = (prompt("新增同行者名稱：")||"").trim(); if(!name) return;
+    const id = "m"+Date.now();
+    pkMembers.push({id,name}); pkAll[id] = seedItems(PACKING_SEED);
+    pkSaveMembers(); pkSaveList(id); pkSetActive(id);
+  });
+}
+function renderPacking(){
+  if (!Array.isArray(pkAll[pkActive])) pkAll[pkActive] = seedItems(PACKING_SEED);
+  const list = pkAll[pkActive];
+  const me = pkMembers.find(m=>m.id===pkActive);
+  const done = list.filter(x=>x.done).length;
+  document.getElementById("packing-progress").innerHTML =
+    `<b>${esc(me?me.name:"")}</b> 的行李 · 完成 <b>${done}</b> / ${list.length}`
+    + ` <button class="mini-act" id="mp-ren">改名</button>`
+    + (pkMembers.length>1 ? ` <button class="mini-act" id="mp-del">刪除此人</button>` : "");
+  const el = document.getElementById("packing-list");
+  el.innerHTML = list.map(it => `
+    <li class="${it.done?"done":""}" data-id="${esc(it.id)}">
+      <label><input type="checkbox" ${it.done?"checked":""}><span class="txt">${esc(it.text)}</span></label>
+      <button class="del" aria-label="刪除" title="刪除">×</button></li>`).join("");
+  el.querySelectorAll("li").forEach(li => {
+    const id = li.dataset.id;
+    li.querySelector("input").addEventListener("change", e => { const it=list.find(x=>x.id===id); if(it){it.done=e.target.checked; pkSaveList(pkActive); renderPacking();} });
+    li.querySelector(".del").addEventListener("click", () => { pkAll[pkActive]=list.filter(x=>x.id!==id); pkSaveList(pkActive); renderPacking(); });
+  });
+  const ren = document.getElementById("mp-ren");
+  if (ren) ren.addEventListener("click", ()=>{ const nm=(prompt("改名為：", me?me.name:"")||"").trim(); if(!nm) return; me.name=nm; pkSaveMembers(); renderMembers(); renderPacking(); });
+  const del = document.getElementById("mp-del");
+  if (del) del.addEventListener("click", ()=>{
+    if(!confirm(`確定刪除「${me?me.name:""}」和這份行李清單？`)) return;
+    const id = pkActive;
+    pkMembers = pkMembers.filter(m=>m.id!==id); delete pkAll[id];
+    if (window.__cloudWrite) { try{ window.__cloudWrite("packing/"+id, null); }catch(e){} }
+    pkSaveMembers(); localStorage.setItem("hkd_packing_all_v1", JSON.stringify(pkAll));
+    pkActive = pkMembers[0].id; localStorage.setItem("hkd_active_member", pkActive);
+    renderMembers(); renderPacking();
+  });
+}
+function initPackingAdd(){
+  const inp = document.getElementById("packing-input");
+  const add = ()=>{
+    const v = inp.value.trim(); if(!v) return;
+    if (!Array.isArray(pkAll[pkActive])) pkAll[pkActive] = [];
+    pkAll[pkActive].push({ id:"u"+Date.now()+Math.floor(Math.random()*1000), text:v, done:false });
+    pkSaveList(pkActive); inp.value=""; renderPacking(); inp.focus();
+  };
+  document.getElementById("packing-add").addEventListener("click", add);
+  inp.addEventListener("keydown", e=>{ if(e.key==="Enter") add(); });
+}
+// 行李的雲端同步
+cloudSubs["members"] = (arr) => {
+  const norm = (Array.isArray(arr)?arr:Object.values(arr||{})).filter(m=>m&&m.id&&typeof m.name==="string");
+  if (!norm.length) return;
+  pkMembers = norm;
+  pkMembers.forEach(m=>{ if(!Array.isArray(pkAll[m.id])) pkAll[m.id]=seedItems(PACKING_SEED); });
+  if (!pkMembers.some(m=>m.id===pkActive)) pkActive = pkMembers[0].id;
+  localStorage.setItem("hkd_members_v1", JSON.stringify(pkMembers));
+  renderMembers(); renderPacking();
+};
+cloudSubs["packing"] = (obj) => {
+  if (!obj || typeof obj !== "object") return;
+  const out = {};
+  Object.keys(obj).forEach(k => {
+    const v = obj[k]; const arr = Array.isArray(v)?v:Object.values(v||{});
+    out[k] = arr.filter(x=>x&&typeof x.text==="string").map(x=>({ id:x.id||("r"+Math.random().toString(36).slice(2)), text:x.text, done:!!x.done }));
+  });
+  pkAll = out;
+  pkMembers.forEach(m=>{ if(!Array.isArray(pkAll[m.id])) pkAll[m.id]=seedItems(PACKING_SEED); });
+  localStorage.setItem("hkd_packing_all_v1", JSON.stringify(pkAll));
+  renderPacking();
+};
+localGetters["members"] = () => pkMembers;
+localGetters["packing"] = () => pkAll;
+
+/* ============ 導覽切換 ============ */
+function showView(name){
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById("view-"+name).classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.view===name));
+  window.scrollTo({ top: 0, behavior: "auto" });
+  if (name === "itinerary") loadWeather();
+}
+document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
+
+/* ============ 啟動 ============ */
+renderHome();
+buildDatebar();
+renderDay();
+makeChecklist("hkd_todo_v1", TODO_SEED, "todo-list", "todo-input", "todo-add", "todo-progress", "todo");
+pkLoad(); renderMembers(); initPackingAdd(); renderPacking();
+</script>
+
+<!-- ============================================================
+  Firebase 雲端同步（多人即時）
+  已填入你的 hokkaido2027 專案設定。
+  同一個 TRIP_ID 的人會共用：待辦（一份）＋成員清單，
+  行李則每位成員各自一份（trips/<id>/packing/<成員>）。
+============================================================= -->
+<script type="module">
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyBvfZCCdehWrpTXtIUWs_xDjaXx7sVSiEU",
+    authDomain: "hokkaido2027-e183e.firebaseapp.com",
+    databaseURL: "https://hokkaido2027-e183e-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "hokkaido2027-e183e",
+    storageBucket: "hokkaido2027-e183e.firebasestorage.app",
+    messagingSenderId: "32844097865",
+    appId: "1:32844097865:web:3d00a9787c73429a255298",
+    measurementId: "G-B7EQY0QJY1"
+  };
+  const TRIP_ID = "hokkaido-2027";
+
+  const setStatus = (s) => {
+    const el = document.getElementById("cloud-status"); if (!el) return;
+    if (s === "on")              { el.textContent = "☁ 雲端同步中";          el.className = "cloud-on"; }
+    else if (s === "connecting") { el.textContent = "☁ 連線中…";            el.className = "cloud-off"; }
+    else                         { el.textContent = "● 本機儲存（雲端未連線）"; el.className = "cloud-off"; }
+  };
+
+  const ready = FIREBASE_CONFIG.databaseURL && !/請貼上/.test(FIREBASE_CONFIG.databaseURL);
+  if (!ready) { setStatus("off"); }
+  else {
+    try {
+      setStatus("connecting");
+      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+      const { getDatabase, ref, onValue, set } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
+      const db = getDatabase(initializeApp(FIREBASE_CONFIG));
+      window.__cloudWrite = (key, data) => set(ref(db, `trips/${TRIP_ID}/${key}`), data);
+
+      onValue(ref(db, `trips/${TRIP_ID}/todo`), snap => {
+        const v = snap.val(); if (v) window.__applyRemote("todo", v); else window.__seedCloud("todo"); setStatus("on");
+      }, () => setStatus("off"));
+
+      onValue(ref(db, `trips/${TRIP_ID}/members`), snap => {
+        const v = snap.val(); if (v) window.__applyRemote("members", v); else window.__seedCloud("members"); setStatus("on");
+      }, () => setStatus("off"));
+
+      onValue(ref(db, `trips/${TRIP_ID}/packing`), snap => {
+        const v = snap.val(); if (v) window.__applyRaw("packing", v); else window.__seedCloud("packing"); setStatus("on");
+      }, () => setStatus("off"));
+    } catch (e) {
+      console.error("雲端同步失敗", e); setStatus("off");
+    }
+  }
+</script>
+</body>
+</html>
