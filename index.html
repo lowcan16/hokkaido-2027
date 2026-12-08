@@ -126,14 +126,46 @@
   .ev-head { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; flex-wrap: wrap; }
   .ttag { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
   .ttag img.ticon { width: 18px; height: 18px; object-fit: contain; }
-  .daymap-box { margin: 12px 2px 2px; }
-  .daymap-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .daymap-toggle { font-family: inherit; font-size: 13px; font-weight: 600; color: var(--sky); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 7px 15px; cursor: pointer; box-shadow: var(--shadow); }
-  .daymap-gmap { font-size: 12px; color: var(--ink-soft); text-decoration: none; }
-  .daymap-gmap:hover { text-decoration: underline; }
-  .daymap { height: 0; overflow: hidden; border-radius: 16px; }
-  .daymap.open { height: 300px; margin-top: 10px; border: 1px solid var(--border); box-shadow: var(--shadow); }
-  .daymap-fallback { padding: 18px; font-size: 13px; line-height: 1.6; color: var(--ink-soft); background: var(--surface); }
+  .calc-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin-bottom: 12px; }
+  .rate-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .rate-main { font-family: "Huninn", "Noto Sans TC", sans-serif; font-size: 18px; color: var(--sky); font-weight: 700; }
+  .rate-meta { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+  .rate-manual { margin-top: 12px; font-size: 13px; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .rate-manual input { width: 100px; }
+  .rate-mode { display: flex; gap: 8px; margin-top: 12px; }
+  .rmode { flex: 1 1 0; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--ink-soft); background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 9px; cursor: pointer; }
+  .rmode.active { color: #fff; background: var(--sky); border-color: var(--sky); }
+  .rate-fee { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
+  .rate-fee input { width: 70px; }
+  .rate-link { font-size: 12px; color: var(--sky); text-decoration: none; }
+  .calc-card input, .calc-card select { font-family: inherit; font-size: 15px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 12px; background: #fff; color: #3b3340; box-sizing: border-box; }
+  .conv { display: flex; align-items: flex-end; gap: 10px; margin-top: 14px; }
+  .conv-f { flex: 1 1 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .conv-f label { font-size: 11px; color: var(--ink-soft); }
+  .conv-f input { width: 100%; }
+  .conv-eq { color: var(--sakura); font-size: 18px; padding-bottom: 9px; }
+  .split-form { display: flex; flex-direction: column; gap: 9px; }
+  .split-form > input { width: 100%; }
+  .sp-row { display: flex; gap: 8px; }
+  .sp-row #sp-amt { flex: 1 1 auto; min-width: 0; }
+  .sp-part { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 13px; color: var(--ink-soft); }
+  .sp-chk { display: inline-flex; align-items: center; gap: 4px; }
+  .sp-add { font-family: inherit; font-size: 15px; font-weight: 600; color: #fff; background: var(--sakura); border: none; border-radius: 12px; padding: 10px; cursor: pointer; }
+  .splist { list-style: none; padding: 0; margin: 0 0 12px; }
+  .spitem { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 11px 13px; margin-bottom: 8px; }
+  .spitem.empty { text-align: center; color: var(--ink-soft); font-size: 13px; box-shadow: none; }
+  .spi-main { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .spi-name { font-weight: 600; }
+  .spi-amt { font-weight: 700; color: var(--sky); white-space: nowrap; }
+  .spi-twd { font-weight: 400; font-size: 12px; color: var(--ink-soft); }
+  .spi-sub { font-size: 12px; color: var(--ink-soft); margin-top: 3px; }
+  .spi-del { margin-top: 8px; font-family: inherit; font-size: 11px; color: #C0607A; background: var(--sakura-bg); border: none; border-radius: 8px; padding: 3px 10px; cursor: pointer; }
+  .split-sum .ss-total { font-size: 15px; margin-bottom: 10px; }
+  .ss-bal { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed var(--border); }
+  .ss-bal .pos { color: #3E9E6A; font-weight: 700; }
+  .ss-bal .neg { color: #D0607A; font-weight: 700; }
+  .ss-h { margin-top: 12px; margin-bottom: 6px; font-weight: 700; color: var(--sakura); }
+  .ss-tx { font-size: 14px; padding: 3px 0; }
   .ev-time { font-size: 12px; color: var(--ink-soft); font-weight: 500; }
   .ev-title { font-size: 15.5px; font-weight: 500; }
   .ev-jp { font-size: 12px; color: var(--ink-faint); margin-top: 1px; }
@@ -174,8 +206,6 @@
   #cloud-status.cloud-off { color: var(--ink-faint); }
   :focus-visible { outline: 2px solid var(--sakura); outline-offset: 2px; }
 </style>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 
@@ -189,6 +219,7 @@
     <button data-view="itinerary">行程</button>
     <button data-view="todo">待辦</button>
     <button data-view="packing">行李</button>
+    <button data-view="calc">計算</button>
   </div>
 </nav>
 
@@ -220,13 +251,6 @@
       <div class="wx" id="dh-wx"><div class="desc">—</div></div>
     </div>
     <ul class="tl" id="timeline"></ul>
-    <div class="daymap-box">
-      <div class="daymap-head">
-        <button id="daymap-toggle" class="daymap-toggle" type="button" aria-expanded="false" onclick="toggleMap()">🗺️ 展開當天地圖軌跡</button>
-        <a id="daymap-gmap" class="daymap-gmap" target="_blank" rel="noopener" style="display:none">Google 地圖路線 ↗</a>
-      </div>
-      <div id="daymap" class="daymap"></div>
-    </div>
   </section>
 
   <!-- TODO (共用) -->
@@ -252,6 +276,51 @@
       <button id="packing-add">加入</button>
     </div>
     <ul class="cl" id="packing-list"></ul>
+  </section>
+
+  <section id="view-calc" class="view">
+    <h2 class="sec">匯率換算</h2>
+    <div class="card calc-card">
+      <div class="rate-row">
+        <div class="rate-now">
+          <div class="rate-main" id="rate-main">1 JPY ≈ — TWD</div>
+          <div class="rate-meta" id="rate-meta">載入中…</div>
+        </div>
+        <button class="mini-act" id="rate-refresh" type="button">↻ 更新</button>
+      </div>
+      <div class="rate-mode">
+        <button type="button" class="rmode" data-mode="cash">💵 換現金</button>
+        <button type="button" class="rmode" data-mode="card">💳 刷卡</button>
+      </div>
+      <div class="rate-fee" id="rate-fee-wrap">海外刷卡手續費
+        <input type="number" id="rate-fee" step="0.1" inputmode="decimal" /> %
+      </div>
+      <div class="rate-manual">自訂匯率　1 JPY =
+        <input type="number" id="rate-input" step="0.0001" inputmode="decimal" placeholder="自動" />
+        TWD
+        <a href="https://rate.bot.com.tw/xrt" target="_blank" rel="noopener" class="rate-link">台銀 ↗</a>
+      </div>
+      <div class="conv">
+        <div class="conv-f"><label>JPY ¥</label><input type="number" id="conv-jpy" inputmode="decimal" placeholder="日圓" /></div>
+        <div class="conv-eq">⇅</div>
+        <div class="conv-f"><label>TWD $</label><input type="number" id="conv-twd" inputmode="decimal" placeholder="台幣" /></div>
+      </div>
+    </div>
+    <h2 class="sec">旅費分帳</h2>
+    <div class="card calc-card">
+      <div class="split-form">
+        <input type="text" id="sp-item" placeholder="品項（例：晚餐、計程車）" />
+        <div class="sp-row">
+          <input type="number" id="sp-amt" inputmode="decimal" placeholder="金額" />
+          <select id="sp-cur"><option value="JPY">JPY ¥</option><option value="TWD">TWD $</option></select>
+          <select id="sp-payer"></select>
+        </div>
+        <div class="sp-part" id="sp-part"></div>
+        <button class="sp-add" id="sp-add" type="button">＋ 新增支出</button>
+      </div>
+    </div>
+    <ul class="splist" id="sp-list"></ul>
+    <div class="card calc-card split-sum" id="sp-sum"></div>
   </section>
 
   <footer>
@@ -383,33 +452,6 @@ function wmo(code){
     85:["🌨️","陣雪"],86:["🌨️","強陣雪"],95:["⛈️","雷雨"],96:["⛈️","雷雨冰雹"],99:["⛈️","雷雨冰雹"]};
   return m[code] || ["🌡️","—"];
 }
-const GEO = {
-"ジンギスカン すすきの 札幌":[43.05537,141.35341],
-"SAPPORO STREAM HOTEL ススキノ":[43.05518,141.35224],
-"北海道神宮":[43.05702,141.30971],
-"円山公園 札幌":[43.05578,141.31944],
-"白い恋人パーク 札幌":[43.08869,141.27168],
-"美瑛 北海道":[43.59096,142.46123],
-"白金 青い池 美瑛":[43.49349,142.6141],
-"白ひげの滝 美瑛":[43.47458,142.63919],
-"札幌諏訪神社":[43.07605,141.35392],
-"かに料理 すすきの":[43.05537,141.35341],
-"コストコ 石狩倉庫店":[43.18285,141.31],
-"小樽運河":[43.20202,141.0006],
-"Stay's OTARU 小樽":[43.19734,140.99415],
-"神威岬 積丹":[43.33357,140.34669],
-"島武意海岸 積丹":[43.3731,140.47745],
-"支笏湖":[42.75385,141.32753],
-"白老牛 焼肉 白老":[42.55476,141.36004],
-"第一滝本館 登別":[42.49518,141.14484],
-"登別地獄谷":[42.49757,141.14533],
-"大湯沼 登別":[42.50258,141.14718],
-"登別温泉":[42.49478,141.14514],
-"The Lake Suite 湖の栖 洞爺湖":[42.56359,140.81779],
-"洞爺湖":[42.60197,140.89569],
-"有珠山ロープウェイ":[42.53966,140.85241],
-"BOUROU LAKE TOYA 洞爺湖温泉":[42.5641,140.813]
-};
 const CITY_GEO = {
   "札幌": {lat:43.0621, lon:141.3544}, "小樽": {lat:43.1907, lon:140.9947},
   "登別": {lat:42.4934, lon:141.1540}, "洞爺湖": {lat:42.5874, lon:140.7836},
@@ -485,7 +527,6 @@ function renderDay(){
       <div class="ev-card"><div class="ev-head">${tag}${time}</div>
         <div class="ev-title">${title}${chip}</div>${jp}${note}</div></li>`;
   }).join("");
-  updateDayMap();
 }
 function renderWx(d){
   const box = document.getElementById("dh-wx");
@@ -677,61 +718,124 @@ function showView(name){
   document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.view===name));
   window.scrollTo({ top: 0, behavior: "auto" });
   if (name === "itinerary") loadWeather();
+  if (name === "calc") renderSplit();
 }
 document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
 
-/* ============ 當天地圖軌跡 ============ */
-let dmap = null, dlayer = null;
-function dayPoints(d){
-  const pts = [];
-  d.items.forEach(it => { if (it.map && GEO[it.map]) pts.push([it.zh, GEO[it.map]]); });
-  return pts;
+/* ============ 匯率換算 ============ */
+const RATE_LS = "hkd_rate_v2";
+let rateData = { taibank:null, market:0.2055, src:"", date:"" };
+let rateMode = "card";
+let cardFee = 1.5;
+let manualRate = null;
+try { const _s=JSON.parse(localStorage.getItem(RATE_LS)); if(_s){ if(_s.rateData) rateData=_s.rateData; if(_s.rateMode) rateMode=_s.rateMode; if(typeof _s.cardFee==="number") cardFee=_s.cardFee; if(typeof _s.manualRate==="number") manualRate=_s.manualRate; } } catch(e){}
+let rate = 0.2055;
+function baseRate(kind){ if(rateData.taibank){ return kind==="cash" ? rateData.taibank.cash_sell : rateData.taibank.spot_sell; } return rateData.market; }
+function computeRate(){ if(rateMode==="manual" && manualRate>0){ rate=manualRate; } else if(rateMode==="cash"){ rate=baseRate("cash"); } else { rate=baseRate("spot")*(1+cardFee/100); } }
+function saveRate(){ try{ localStorage.setItem(RATE_LS, JSON.stringify({rateData,rateMode,cardFee,manualRate})); }catch(e){} }
+function rateLabel(){ if(rateMode==="manual") return "自訂匯率"; const t=rateData.taibank?"台銀":"市場參考"; const d=rateData.date?(" · "+rateData.date):""; if(rateMode==="cash") return t+"現金賣出"+d; return t+(rateData.taibank?"即期賣出":"匯率")+" ×(1+"+cardFee+"% 手續費)"+d; }
+function recalcConv(src){ const j=document.getElementById("conv-jpy"), t=document.getElementById("conv-twd"); if(!j||!t) return; if(src==="twd"){ const v=parseFloat(t.value); j.value=isNaN(v)?"":Math.round(v/rate); } else { const v=parseFloat(j.value); t.value=isNaN(v)?"":(v*rate).toFixed(2); } }
+function refreshRateUI(){
+  computeRate();
+  const main=document.getElementById("rate-main"); if(main) main.textContent="1 JPY ≈ "+rate.toFixed(4)+" TWD";
+  const meta=document.getElementById("rate-meta"); if(meta) meta.textContent=rateLabel();
+  document.querySelectorAll(".rmode").forEach(b=>b.classList.toggle("active", b.dataset.mode===rateMode));
+  const fw=document.getElementById("rate-fee-wrap"); if(fw) fw.style.display=(rateMode==="card")?"flex":"none";
+  const fee=document.getElementById("rate-fee"); if(fee && document.activeElement!==fee) fee.value=cardFee;
+  const ri=document.getElementById("rate-input"); if(ri && document.activeElement!==ri) ri.value=(rateMode==="manual"&&manualRate)?manualRate:"";
+  recalcConv("jpy");
 }
-function updateGmapLink(d){
-  const a = document.getElementById("daymap-gmap");
-  const qs = d.items.filter(it => it.map).map(it => it.map);
-  if (qs.length >= 2){
-    const enc = qs.map(encodeURIComponent);
-    const way = enc.slice(1, -1).join("%7C");
-    a.href = "https://www.google.com/maps/dir/?api=1&origin=" + enc[0] + "&destination=" + enc[enc.length - 1] + (way ? "&waypoints=" + way : "");
-    a.style.display = "";
-  } else if (qs.length === 1){
-    a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(qs[0]);
-    a.style.display = "";
-  } else { a.style.display = "none"; }
+async function fetchRate(){
+  const meta=document.getElementById("rate-meta"); if(meta) meta.textContent="更新中…";
+  try{
+    const past=new Date(Date.now()-12*86400000).toISOString().slice(0,10);
+    const r=await fetch("https://api.finmindtrade.com/api/v4/data?dataset=TaiwanExchangeRate&data_id=JPY&start_date="+past);
+    const j=await r.json();
+    if(j&&j.data&&j.data.length){
+      const last=j.data[j.data.length-1];
+      if(+last.cash_sell>0 && +last.spot_sell>0){ rateData={ taibank:{cash_sell:+last.cash_sell, spot_sell:+last.spot_sell}, market:+last.spot_sell, src:"finmind", date:last.date }; saveRate(); refreshRateUI(); return; }
+    }
+  }catch(e){}
+  const srcs=[
+    async()=>{ const r=await fetch("https://open.er-api.com/v6/latest/JPY"); const j=await r.json(); if(j&&j.rates&&j.rates.TWD) return {v:j.rates.TWD,t:(j.time_last_update_utc||"").replace(" 00:00:00 +0000","")}; throw 0; },
+    async()=>{ const r=await fetch("https://www.floatrates.com/daily/jpy.json"); const j=await r.json(); if(j&&j.twd&&j.twd.rate) return {v:j.twd.rate,t:(j.twd.date||"")}; throw 0; }
+  ];
+  for(const fn of srcs){ try{ const o=await fn(); rateData={ taibank:null, market:+(+o.v).toFixed(4), src:"market", date:(o.t||"") }; saveRate(); refreshRateUI(); return; }catch(e){} }
+  if(meta) meta.textContent="無法取得匯率，可自訂輸入"; refreshRateUI();
 }
-function ensureMap(){
-  if (dmap || typeof L === "undefined") return;
-  dmap = L.map("daymap", { scrollWheelZoom: false }).setView([43.0, 141.3], 9);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd", detectRetina: true, attribution: "© OpenStreetMap © CARTO" }).addTo(dmap);
-  dlayer = L.layerGroup().addTo(dmap);
+function initCalc(){
+  refreshRateUI();
+  document.querySelectorAll(".rmode").forEach(b=>b.addEventListener("click",()=>{ rateMode=b.dataset.mode; manualRate=null; saveRate(); refreshRateUI(); renderSplit(); }));
+  const fee=document.getElementById("rate-fee");
+  fee.addEventListener("input", e=>{ const v=parseFloat(e.target.value); if(!isNaN(v)&&v>=0){ cardFee=v; saveRate(); refreshRateUI(); renderSplit(); } });
+  const ri=document.getElementById("rate-input");
+  ri.addEventListener("input", e=>{ const v=parseFloat(e.target.value); if(!isNaN(v)&&v>0){ manualRate=v; rateMode="manual"; saveRate(); refreshRateUI(); renderSplit(); } });
+  document.getElementById("conv-jpy").addEventListener("input", ()=>recalcConv("jpy"));
+  document.getElementById("conv-twd").addEventListener("input", ()=>recalcConv("twd"));
+  document.getElementById("rate-refresh").addEventListener("click", fetchRate);
+  document.getElementById("sp-add").addEventListener("click", addExpense);
+  fetchRate();
+  renderSplit();
 }
-function drawDay(){
-  if (!dmap) return;
-  const pts = dayPoints(TRIP.days[curDay]);
-  dlayer.clearLayers();
-  dmap.invalidateSize();
-  if (pts.length === 0) return;
-  const ll = pts.map(p => p[1]);
-  pts.forEach((p, i) => { L.marker(p[1]).addTo(dlayer).bindPopup((i + 1) + ". " + p[0]); });
-  if (ll.length > 1) L.polyline(ll, { color: "#E8799F", weight: 4, opacity: 0.85 }).addTo(dlayer);
-  if (ll.length === 1) dmap.setView(ll[0], 13);
-  else dmap.fitBounds(L.latLngBounds(ll).pad(0.25), { maxZoom: 13 });
+/* ============ 旅費分帳 ============ */
+const EXP_LS = "hkd_expenses_v1";
+let expenses = [];
+try { const _e = JSON.parse(localStorage.getItem(EXP_LS)); if (Array.isArray(_e)) expenses = _e; } catch(e){}
+function expSave(push){
+  localStorage.setItem(EXP_LS, JSON.stringify(expenses));
+  if (push!==false && window.__cloudWrite){ try{ window.__cloudWrite("expenses", expenses); }catch(e){} }
 }
-function updateDayMap(){
-  updateGmapLink(TRIP.days[curDay]);
-  if (document.getElementById("daymap").classList.contains("open")) setTimeout(drawDay, 60);
+localGetters["expenses"] = () => expenses;
+cloudSubs["expenses"] = (arr) => {
+  const norm = (Array.isArray(arr)?arr:Object.values(arr||{})).filter(x=>x&&x.id&&typeof x.amt==="number");
+  expenses = norm;
+  localStorage.setItem(EXP_LS, JSON.stringify(expenses));
+  renderSplit();
+};
+function splitMembers(){ return (typeof pkMembers!=="undefined" && pkMembers && pkMembers.length) ? pkMembers : [{id:"me",name:"我"}]; }
+function toTWD(e){ return e.cur==="JPY" ? e.amt*rate : e.amt; }
+function addExpense(){
+  const item=document.getElementById("sp-item").value.trim();
+  const amt=parseFloat(document.getElementById("sp-amt").value);
+  const cur=document.getElementById("sp-cur").value;
+  const payer=document.getElementById("sp-payer").value;
+  const parts=[...document.querySelectorAll("#sp-part input:checked")].map(c=>c.value);
+  if(isNaN(amt)||amt<=0){ alert("請輸入正確金額"); return; }
+  if(!payer){ alert("請選擇付款人"); return; }
+  if(parts.length===0){ alert("請至少勾選一位分攤者"); return; }
+  expenses.push({ id:"e"+Date.now(), item:item||"（未命名）", amt, cur, payer, parts });
+  document.getElementById("sp-item").value=""; document.getElementById("sp-amt").value="";
+  expSave(); renderSplit();
 }
-function toggleMap(){
-  const box = document.getElementById("daymap");
-  const btn = document.getElementById("daymap-toggle");
-  const open = box.classList.toggle("open");
-  btn.setAttribute("aria-expanded", open);
-  btn.textContent = open ? "🗺️ 收合地圖" : "🗺️ 展開當天地圖軌跡";
-  if (open){
-    ensureMap();
-    if (dmap) setTimeout(drawDay, 80);
-    else box.innerHTML = `<div class="daymap-fallback">地圖需要網路連線才能顯示（上傳到網站後即可看到）。可改用上方「Google 地圖路線」開啟當天路線。</div>`;
+function delExpense(id){ if(!confirm("刪除這筆支出？")) return; expenses=expenses.filter(e=>e.id!==id); expSave(); renderSplit(); }
+function renderSplit(){
+  const members=splitMembers();
+  const nameOf=id=>{ const m=members.find(x=>x.id===id); return m?m.name:id; };
+  const payerSel=document.getElementById("sp-payer");
+  if(payerSel){ const cur=payerSel.value; payerSel.innerHTML=members.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join(""); if(members.some(m=>m.id===cur)) payerSel.value=cur; }
+  const partBox=document.getElementById("sp-part");
+  if(partBox){ const checked=new Set([...partBox.querySelectorAll("input:checked")].map(c=>c.value)); const firstTime=partBox.children.length===0; partBox.innerHTML=`<span class="sp-part-lbl">分攤：</span>`+members.map(m=>`<label class="sp-chk"><input type="checkbox" value="${esc(m.id)}" ${(firstTime||checked.has(m.id))?"checked":""}>${esc(m.name)}</label>`).join(""); }
+  const listEl=document.getElementById("sp-list");
+  if(listEl){
+    listEl.innerHTML = expenses.length ? expenses.map(e=>{
+      const twd=Math.round(toTWD(e)); const sym=e.cur==="JPY"?"¥":"$";
+      return `<li class="spitem"><div class="spi-main"><span class="spi-name">${esc(e.item)}</span><span class="spi-amt">${sym}${(+e.amt).toLocaleString()} <span class="spi-twd">≈$${twd.toLocaleString()}</span></span></div><div class="spi-sub">${esc(nameOf(e.payer))} 付 · 分攤：${e.parts.map(p=>esc(nameOf(p))).join("、")}</div><button class="spi-del" data-id="${esc(e.id)}" type="button">刪除</button></li>`;
+    }).join("") : `<li class="spitem empty">尚無支出紀錄</li>`;
+    listEl.querySelectorAll(".spi-del").forEach(b=>b.addEventListener("click",()=>delExpense(b.dataset.id)));
+  }
+  const sum=document.getElementById("sp-sum");
+  if(sum){
+    const bal={}; members.forEach(m=>bal[m.id]=0); let total=0;
+    expenses.forEach(e=>{ const twd=toTWD(e); total+=twd; if(bal[e.payer]!==undefined) bal[e.payer]+=twd; const share=twd/e.parts.length; e.parts.forEach(p=>{ if(bal[p]!==undefined) bal[p]-=share; }); });
+    const cred=[],deb=[];
+    members.forEach(m=>{ const v=Math.round(bal[m.id]); if(v>0)cred.push({id:m.id,v}); else if(v<0)deb.push({id:m.id,v:-v}); });
+    cred.sort((a,b)=>b.v-a.v); deb.sort((a,b)=>b.v-a.v);
+    const tx=[]; let i=0,j=0;
+    while(i<deb.length&&j<cred.length){ const pay=Math.min(deb[i].v,cred[j].v); if(pay>0) tx.push(nameOf(deb[i].id)+" → "+nameOf(cred[j].id)+"：$"+pay.toLocaleString()); deb[i].v-=pay; cred[j].v-=pay; if(deb[i].v===0)i++; if(cred[j].v===0)j++; }
+    let html=`<div class="ss-total">總支出 ≈ <b>$${Math.round(total).toLocaleString()}</b> TWD</div>`;
+    html+=members.map(m=>`<div class="ss-bal"><span>${esc(m.name)}</span><span class="${bal[m.id]>=0?"pos":"neg"}">${bal[m.id]>=0?"+":"-"}$${Math.abs(Math.round(bal[m.id])).toLocaleString()}</span></div>`).join("");
+    html+= tx.length ? `<div class="ss-h">誰付給誰</div>`+tx.map(x=>`<div class="ss-tx">${esc(x)}</div>`).join("") : (expenses.length?`<div class="ss-tx" style="color:#3E9E6A">已結清 ✓</div>`:"");
+    sum.innerHTML=html;
   }
 }
 /* ============ 啟動 ============ */
@@ -740,6 +844,7 @@ buildDatebar();
 renderDay();
 makeChecklist("hkd_todo_v1", TODO_SEED, "todo-list", "todo-input", "todo-add", "todo-progress", "todo");
 pkLoad(); renderMembers(); initPackingAdd(); renderPacking();
+initCalc();
 </script>
 
 <!-- ============================================================
@@ -788,6 +893,9 @@ pkLoad(); renderMembers(); initPackingAdd(); renderPacking();
 
       onValue(ref(db, `trips/${TRIP_ID}/packing`), snap => {
         const v = snap.val(); if (v) window.__applyRaw("packing", v); else window.__seedCloud("packing"); setStatus("on");
+      }, () => setStatus("off"));
+      onValue(ref(db, `trips/${TRIP_ID}/expenses`), snap => {
+        const v = snap.val(); if (v) window.__applyRemote("expenses", v); else window.__seedCloud("expenses"); setStatus("on");
       }, () => setStatus("off"));
     } catch (e) {
       console.error("雲端同步失敗", e); setStatus("off");
