@@ -91,10 +91,10 @@
   .fc-pt .code { font-weight: 700; font-size: 19px; letter-spacing: 1px; }
   .fc-pt .time { font-size: 14px; color: var(--ink-soft); }
   .fc-pt .city { font-size: 11px; color: var(--ink-faint); margin-top: 1px; }
-  .fc-mid { flex: 1 1 auto; display: flex; align-items: center; gap: 7px; color: var(--sky); }
+  .fc-mid { flex: 1 1 auto; display: flex; align-items: center; gap: 7px; color: var(--sky); position: relative; min-height: 42px; }
   .fc-mid .line { flex: 1 1 auto; height: 0; border-top: 1.5px dashed #BBD3E3; }
-  .fc-mid svg { width: 22px; height: 22px; flex: none; transform: rotate(90deg); }
-  .fc-mid img.fc-plane { width: 46px; height: 46px; flex: none; object-fit: contain; }
+  .fc-mid svg:not(.fc-arc) { width: 22px; height: 22px; flex: none; transform: rotate(90deg); }
+  .fc-mid img.fc-plane { position: absolute; top: 50%; left: calc(50% - 20px); width: 40px; height: 40px; object-fit: contain; transform: translateY(-50%); animation: fcFly 5.2s ease-in-out infinite; z-index: 1; }
 
   .datebar { position: sticky; top: var(--nav-h); z-index: 20; background: var(--bg); margin: 0 -16px 16px; padding: 10px 16px 18px; border-bottom: 1px solid var(--border); overflow-x: auto; -webkit-overflow-scrolling: touch; display: flex; gap: 8px; scrollbar-width: none; }
   .datebar::-webkit-scrollbar { display: none; }
@@ -307,6 +307,17 @@
   .trip-end .end-dog { width: 150px; max-width: 62%; height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 4px 6px rgba(31,82,144,.14)); transform-origin: 50% 12%; animation: dogsway 2s ease-in-out infinite; }
   .trip-end .end-cap { margin-top: 4px; font-family: "Huninn","Noto Sans TC",sans-serif; font-weight: 700; font-size: 14px; color: var(--amber); letter-spacing: 1px; }
   @keyframes dogsway { 0%,100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
+  @keyframes fcFly {
+    0%   { left: 0; opacity: 0; transform: translateY(-50%) rotate(0deg); }
+    12%  { opacity: 1; }
+    25%  { transform: translateY(calc(-50% - 11px)) rotate(-6deg); }
+    50%  { transform: translateY(calc(-50% - 17px)) rotate(0deg); }
+    75%  { transform: translateY(calc(-50% - 11px)) rotate(6deg); }
+    88%  { opacity: 1; }
+    100% { left: calc(100% - 40px); opacity: 0; transform: translateY(-50%) rotate(0deg); }
+  }
+  .fc-mid .fc-arc { flex: 1 1 0; min-width: 0; height: 42px; display: block; pointer-events: none; }
+  .fc-mid .fc-arc path { fill: none; stroke: #BBD3E3; stroke-width: 1.5; stroke-dasharray: 5 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 </style>
 </head>
 <body>
@@ -569,7 +580,7 @@ function renderHome(){
       <div class="fc-top"><span class="no">${esc(f.no)}</span><span class="dir">${esc(f.dir)} · ${esc(f.date)}</span></div>
       <div class="fc-route">
         <div class="fc-pt"><div class="code">${esc(f.from)}</div><div class="time">${esc(f.dep)}</div><div class="city">${esc(f.fromCity)}</div></div>
-        <div class="fc-mid"><span class="line"></span><img class="fc-plane" src="${HERO_PLANE}" alt="飛機"><span class="line"></span></div>
+        <div class="fc-mid"><svg class="fc-arc" viewBox="0 0 200 42" preserveAspectRatio="none" aria-hidden="true"><path d="M4,21 Q100,-13 196,21"/></svg><img class="fc-plane" src="${HERO_PLANE}" alt="飛機"></div>
         <div class="fc-pt"><div class="code">${esc(f.to)}</div><div class="time">${esc(f.arr)}</div><div class="city">${esc(f.toCity)}</div></div>
       </div>
     </div>`).join("");
